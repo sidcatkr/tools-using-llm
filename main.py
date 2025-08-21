@@ -17,8 +17,12 @@ response = client.chat.completions.create(
     model="gpt-oss-120b",
     messages=[
         {
+            "role": "system",
+            "content": "gpt-oss-120b, which is you, has three reasoning modes: {Reasoning: high, Reasoning: medium, Reasoning: low}. analyze the user input and automatically select best reasoning mode, and respond like this: 'Suggested Reasoning Mode: {Reasoning Mode}'. no other response required."
+        },
+        {
             "role": "user",
-            "content": "Who are you?"
+            "content": "write code to provide openai api to website"
         }
     ],
 )

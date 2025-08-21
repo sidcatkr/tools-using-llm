@@ -62,3 +62,39 @@ pretty much anything you’re curious about. Feel
 free to ask me anything!`
 
 실행하면 다음과 같이 성공적으로 API를 호출하였다.
+
+**Aug 21, 2025**
+
+```python
+response = client.chat.completions.create(
+    model="gpt-oss-120b",
+    messages=[
+        {
+            "role": "system",
+            "content": "gpt-oss-120b, which is you, has three reasoning modes: {Reasoning: high, Reasoning: medium, Reasoning: low}. analyze the user input and automatically select best reasoning mode, and respond like this: 'Suggested Reasoning Mode: {Reasoning Mode}'. no other response required."
+        },
+        {
+            "role": "user",
+            "content": "write code to provide openai api to website"
+        }
+    ],
+)
+```
+OpenAI API를 알아보자.
+`response = client.chat.completions.create()`를 사용하여 호출을 하는 것으로 보인다.
+`model="gpt-oss-120b"`을 사용하여 모델을 지정한 후 프롬프트를 작성한다.
+```python
+messages=[
+        {
+            "role": "system",
+            "content": "gpt-oss-120b, which is you, has three reasoning modes: {Reasoning: high, Reasoning: medium, Reasoning: low}. analyze the user input and automatically select best reasoning mode, and respond like this: 'Suggested Reasoning Mode: {Reasoning Mode}'. no other response required."
+        },
+        {
+            "role": "user",
+            "content": "write code to provide openai api to website"
+        }
+```
+gpt-oss-120b 모델은 추론 모드가 `High`, `Medium`, `Low`가 있으며, 프롬프트 내부에서 `Reasoning: high`처럼 직접 입력하여 지정한다.
+`system` role을 지정하여 사용자가 입력한 텍스트를 자체 판단 후 어느 추론 모드를 사용할지 스스로 판단할 수 있게 구성해 보았다.
+`input: write code to provide openai api to website`
+`output: Suggested Reasoning Mode: Reasoning: medium`
